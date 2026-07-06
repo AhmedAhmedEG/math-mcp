@@ -105,32 +105,6 @@ docker build -t math-mcp .
 
 # Run in background, mapping host port 13338 to container port 3000
 docker run -d -p 13338:3000 --name MathMCP --restart unless-stopped math-mcp
-
-# Verify it's running
-docker logs MathMCP
-
-# Stop when done
-docker stop MathMCP && docker rm MathMCP
-```
-
-### Docker Compose
-
-Create a `docker-compose.yml`:
-
-```yaml
-services:
-  math-mcp:
-    build: .
-    ports:
-      - "13338:3000"
-    container_name: MathMCP
-    restart: unless-stopped
-```
-
-Then:
-
-```bash
-docker compose up -d
 ```
 
 ### Native (Python 3.14+)
@@ -145,18 +119,6 @@ uv sync
 # Run the server
 uv run python server.py
 ```
-
-### Windows (Start.bat)
-
-A convenience script is included:
-
-```bat
-Start.bat
-```
-
-This builds the Docker image and runs the container on port **13338**.
-
----
 
 ## Configuration
 
@@ -193,20 +155,6 @@ Health check (FastAPI default):
 
 ```bash
 curl http://localhost:13338/docs
-```
-
----
-
-## Project Structure
-
-```
-math-mcp/
-├── server.py          # MCP server implementation with all tools
-├── pyproject.toml     # Python project metadata & dependencies
-├── Dockerfile         # Multi-stage Docker build (uv + python:3.14-alpine)
-├── LICENSE            # MIT License
-├── Start.bat          # Convenience script for Windows
-└── README.md          # This file
 ```
 
 ---
